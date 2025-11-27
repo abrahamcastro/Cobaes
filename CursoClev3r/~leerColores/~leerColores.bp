@@ -1,0 +1,142 @@
+lv_port_1 = 0
+lv_h_1 = 0
+lv_s_1 = 0
+lv_v_1 = 0
+lv_l_1 = 0
+gv_hue = 0
+gv_sat = 0
+gv_val = 0
+gv_li = 0
+gv_bri = 0
+gv_color = 0
+gv_hue = 0
+gv_sat = 0
+gv_val = 0
+gv_bri = 0
+gv_color = 0
+Sensor.SetMode ( 4 , 0 )
+While "True"
+lv_port_1 = 4
+m_color_gethsvl_5 ()
+gv_hue = lv_h_1
+gv_sat = lv_s_1
+gv_val = lv_v_1
+gv_li = lv_l_1
+f_getcolor1_0 ()
+f_colores1_0 ()
+LCD.StopUpdate ()
+lcd.Clear ()
+lcd.Text ( 1 , 70 , 50 , 2 , "H:" + gv_hue )
+lcd.Text ( 1 , 70 , 70 , 2 , "S:" + gv_sat )
+lcd.Text ( 1 , 70 , 90 , 2 , "V:" + gv_val )
+LCD.Update ()
+Program.Delay ( 50 )
+EndWhile
+Sub f_getcolor1_0
+gv_color = 0
+lv_port_1 = 4
+m_color_gethsvl_5 ()
+gv_hue = lv_h_1
+gv_sat = lv_s_1
+gv_val = lv_v_1
+gv_bri = lv_l_1
+If gv_val <= 3 Then
+gv_color = 0
+Else
+If gv_sat <= 40 Then
+If gv_val <= 15 Then
+gv_color = 1
+Else
+gv_color = 6
+EndIf
+Else
+If gv_hue >= 0 And gv_hue <= 10 Then
+gv_color = 5
+ElseIf gv_hue >= 11 And gv_hue <= 60 Then
+gv_color = 4
+ElseIf gv_hue >= 80 And gv_hue <= 199 Then
+gv_color = 3
+ElseIf gv_hue >= 200 And gv_hue <= 259 Then
+gv_color = 2
+EndIf
+EndIf
+EndIf
+EndSub
+Sub f_colores1_0
+If gv_color = 0 Then
+Speaker.Play ( 100 , "leercolores/Media/Zero" )
+ElseIf gv_color = 2 Then
+Speaker.Play ( 100 , "leercolores/Media/Blue" )
+ElseIf gv_color = 3 Then
+Speaker.Play ( 100 , "leercolores/Media/Green" )
+ElseIf gv_color = 4 Then
+Speaker.Play ( 100 , "leercolores/Media/Yellow" )
+ElseIf gv_color = 5 Then
+Speaker.Play ( 100 , "leercolores/Media/Red" )
+ElseIf gv_color = 6 Then
+Speaker.Play ( 100 , "leercolores/Media/White" )
+Else
+gv_color = 1
+Speaker.Play ( 100 , "leercolores/Media/Black" )
+EndIf
+Speaker.Wait ()
+EndSub
+Sub m_color_gethsvl_5
+Sensor.SetMode ( lv_port_1 , 4 )
+lv_values_1 = Sensor.ReadRaw ( lv_port_1 , 3 )
+lv_r_1 = lv_values_1 [ 0 ]
+lv_g_1 = lv_values_1 [ 1 ]
+lv_b_1 = lv_values_1 [ 2 ]
+If lv_r_1 > 255 Then
+lv_r_1 = 255
+ElseIf lv_g_1 > 255 Then
+lv_g_1 = 255
+ElseIf lv_b_1 > 255 Then
+lv_b_1 = 255
+EndIf
+lv_hue_1 = 0
+lv_sat_1 = 0
+lv_val_1 = 0
+lv_max_1 = math.max ( lv_r_1 , lv_g_1 )
+lv_max_1 = math.max ( lv_max_1 , lv_b_1 )
+lv_min_1 = math.min ( lv_r_1 , lv_g_1 )
+lv_min_1 = math.min ( lv_min_1 , lv_b_1 )
+lv_light_1 = ( lv_max_1 + lv_min_1 ) / 5.12
+lv_val_1 = lv_max_1 / 2.56
+If lv_val_1 = 0 Then
+lv_hue_1 = - 1
+lv_sat_1 = - 1
+EndIf
+lv_r_1 = lv_r_1 / lv_max_1
+lv_g_1 = lv_g_1 / lv_max_1
+lv_b_1 = lv_b_1 / lv_max_1
+lv_max_1 = math.max ( lv_r_1 , lv_g_1 )
+lv_max_1 = math.max ( lv_max_1 , lv_b_1 )
+lv_min_1 = math.min ( lv_r_1 , lv_g_1 )
+lv_min_1 = math.min ( lv_min_1 , lv_b_1 )
+lv_sat_1 = ( lv_max_1 - lv_min_1 ) * 100
+If lv_sat_1 = 0 Then
+lv_hue_1 = - 1
+EndIf
+lv_r_1 = ( lv_r_1 - lv_min_1 ) / ( lv_max_1 - lv_min_1 )
+lv_g_1 = ( lv_g_1 - lv_min_1 ) / ( lv_max_1 - lv_min_1 )
+lv_b_1 = ( lv_b_1 - lv_min_1 ) / ( lv_max_1 - lv_min_1 )
+lv_max_1 = math.max ( lv_r_1 , lv_g_1 )
+lv_max_1 = math.max ( lv_max_1 , lv_b_1 )
+lv_min_1 = math.min ( lv_r_1 , lv_g_1 )
+lv_min_1 = math.min ( lv_min_1 , lv_b_1 )
+If lv_max_1 = lv_r_1 Then
+lv_hue_1 = 0.0 + 60.0 * ( lv_g_1 - lv_b_1 )
+If lv_hue_1 < 0.0 Then
+lv_hue_1 = lv_hue_1 + 360.0
+EndIf
+ElseIf lv_max_1 = lv_g_1 Then
+lv_hue_1 = 120.0 + 60.0 * ( lv_b_1 - lv_r_1 )
+Else
+lv_hue_1 = 240.0 + 60.0 * ( lv_r_1 - lv_g_1 )
+EndIf
+lv_h_1 = math.round ( lv_hue_1 )
+lv_s_1 = math.round ( lv_sat_1 )
+lv_v_1 = math.round ( lv_val_1 )
+lv_l_1 = math.round ( lv_light_1 )
+EndSub

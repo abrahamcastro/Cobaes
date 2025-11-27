@@ -1,0 +1,68 @@
+folder "prjs" "leercolores"
+import "Mods\Color"
+hue = 0
+sat = 0
+val = 0
+bri = 0
+color = 0
+
+Sensor.SetMode(4,0)
+Sub getcolor1
+  color = 0
+  Color.getHSVL(4,hue,sat,val,bri)
+  If val <= 3 Then
+    color = 0 'none
+  Else
+    If sat<=40 Then
+      If val<=15 Then
+        color = 1 'Black
+      Else
+        color = 6 'White
+      EndIf
+    Else
+      If hue >= 0 And hue <= 10  Then
+        color = 5 'Red
+      ElseIf hue >= 11 And hue <= 60 Then
+        color = 4 'Yellow
+      ElseIf hue >= 80 And hue <= 199 Then
+        color = 3 'Green
+      ElseIf hue >= 200 And hue <=259 Then
+        color = 2 'Blue
+      EndIf
+    EndIf
+  EndIf
+EndSub
+
+Sub Colores1
+  If color = 0 Then
+    Speaker.Play(100,"Zero")
+  ElseIf color = 2 Then
+    Speaker.Play(100,"Blue")
+  ElseIf color = 3 Then
+    Speaker.Play(100,"Green")
+  ElseIf color = 4 Then
+    Speaker.Play(100,"Yellow")
+  ElseIf color = 5 Then
+    Speaker.Play(100,"Red")
+  ElseIf color = 6 Then
+    Speaker.Play(100,"White")
+  Else
+    color = 1
+    Speaker.Play(100,"Black")
+  EndIf
+  Speaker.Wait()
+EndSub
+
+While "True"
+  Color.getHSVL(4,hue,sat,val,li)
+  getcolor1()
+  Colores1()
+  LCD.StopUpdate()
+  lcd.Clear()
+  'lcd.Text(1,110,10,2,color)
+  lcd.Text(1,70,50,2,"H:"+hue)
+  lcd.Text(1,70,70,2,"S:"+sat)
+  lcd.Text(1,70,90,2,"V:"+val)
+  LCD.Update()
+  Program.Delay(50)
+EndWhile

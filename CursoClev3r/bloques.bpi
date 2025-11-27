@@ -1,0 +1,56 @@
+import "Mods\AdvMtCtrls"
+
+Function volante(in number power1, in number power2, in number velFinal, in number TOTALG, in string freno)
+  pot=0
+  salir=0
+  
+  MotorB.ResetCount()
+  MotorC.ResetCount()
+  AdvMtCtrls.AccTwoEnc_Config(15,velFinal,250,250,TOTALG)
+  AdvMtCtrls.Sync_Config(0.12,power1,power2)
+  While salir=0
+    AdvMtCtrls.AccTwoEnc(MotorB.GetTacho(),MotorC.GetTacho(),pot,salir)
+    pb=pot
+    pc=pot
+    AdvMtCtrls.Sync(MotorB.GetTacho(),MotorC.GetTacho(),pb,pc)
+    MotorB.SetPower(pb)
+    MotorC.SetPower(pc)
+    MotorBC.Start()
+  EndWhile
+  Motor.Stop("BC",freno)
+EndFunction
+
+Function seguidorG(in number vel,in number grados,in number kp,in number kd)
+  lasterror=0
+  Sensor.SetMode(2,0)
+  Sensor.SetMode(3,0)
+  MotorC.ResetCount()
+  While MotorC.GetTacho()<=grados
+    error=Sensor.ReadPercent(2)-Sensor.ReadPercent(3)
+    correction=(kp*error)+(kd*(error-lasterror))
+    mc=(vel+correction)
+    mb=((vel-correction)*-1)
+    MotorB.SetPower(mb)
+    MotorC.SetPower(mc)
+    MotorBC.Start()
+    lasterror=error
+  EndWhile
+EndFunction
+
+Function seguidorN(in number vel,in number negro,in number kp,in number kd)
+  lasterror=0
+  Sensor.SetMode(2,0)
+  Sensor.SetMode(3,0)
+  MotorC.ResetCount()
+  While Sensor.ReadPercent(2)>=negro And Sensor.ReadPercent(3)>=negro
+    error=Sensor.ReadPercent(2)-Sensor.ReadPercent(3)
+    correction=(kp*error)+(kd*(error-lasterror))
+    mc=(vel+correction)
+    mb=((vel-correction)*-1)
+    MotorB.SetPower(mb)
+    MotorC.SetPower(mc)
+    MotorBC.Start()
+    lasterror=error
+  EndWhile
+EndFunction
+

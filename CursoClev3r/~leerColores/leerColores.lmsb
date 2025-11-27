@@ -1,0 +1,643 @@
+DATA16 FD_NATIVECODECOMMAND
+DATA16 FD_NATIVECODERESPONSE
+DATA32 STOPLCDUPDATE
+DATA32 NUMMAILBOXES
+ARRAY8 MOTORISINVERTED 4     
+ARRAY8 FIRSTOF2  16
+ARRAY16 LOCKS 2           
+DATA32 s1out1
+DATA32 s1out2
+DATA32 s1out3
+DATA32 s2out1
+DATA32 s2out2
+DATA32 s2out3
+DATA32 s3out1
+DATA32 s3out2
+DATA32 s3out3
+DATA32 s4out1
+DATA32 s4out2
+DATA32 s4out3
+DATA32 getTachoA
+DATA32 tmpTachoA
+DATA8 getSpeedA
+DATA8 setSpeedA
+DATA8 setPowerA
+DATA32 getTachoB
+DATA32 tmpTachoB
+DATA8 getSpeedB
+DATA8 setSpeedB
+DATA8 setPowerB
+DATA32 getTachoC
+DATA32 tmpTachoC
+DATA8 getSpeedC
+DATA8 setSpeedC
+DATA8 setPowerC
+DATA32 getTachoD
+DATA32 tmpTachoD
+DATA8 getSpeedD
+DATA8 setSpeedD
+DATA8 setPowerD
+DATA16 newArray1d
+DATA32 newSize1d
+DATA32 newIndex1d
+DATA32 timeMC1
+DATA32 timeMC2
+DATA32 timeMC3
+DATA32 timeMC4
+DATA32 timeMC5
+DATA32 timeMC6
+DATA32 timeMC7
+DATA32 timeMC8
+DATA32 timeMC9
+DATA32 timeMC1tmp
+DATA32 timeMC2tmp
+DATA32 timeMC3tmp
+DATA32 timeMC4tmp
+DATA32 timeMC5tmp
+DATA32 timeMC6tmp
+DATA32 timeMC7tmp
+DATA32 timeMC8tmp
+DATA32 timeMC9tmp
+DATAF VLV_PORT_1
+DATAF VLV_H_1
+DATAF VLV_S_1
+DATAF VLV_V_1
+DATAF VLV_L_1
+DATAF VGV_HUE
+DATAF VGV_SAT
+DATAF VGV_VAL
+DATAF VGV_LI
+DATAF VGV_BRI
+DATAF VGV_COLOR
+ARRAY16 VLV_VALUES_1 2
+DATAF VLV_R_1
+DATAF VLV_G_1
+DATAF VLV_B_1
+DATAF VLV_HUE_1
+DATAF VLV_SAT_1
+DATAF VLV_VAL_1
+DATAF VLV_MAX_1
+DATAF VLV_MIN_1
+DATAF VLV_LIGHT_1
+
+vmthread MAIN
+{
+    MOVE32_32 0 STOPLCDUPDATE
+    MOVE32_32 0 NUMMAILBOXES
+    OUTPUT_RESET 0 15
+
+	WRITE8 0 0 MOTORISINVERTED
+	WRITE8 0 1 MOTORISINVERTED
+	WRITE8 0 2 MOTORISINVERTED
+	WRITE8 0 3 MOTORISINVERTED
+	WRITE8 0 0 FIRSTOF2
+	WRITE8 0 1 FIRSTOF2
+	WRITE8 0 2 FIRSTOF2
+	WRITE8 1 3 FIRSTOF2
+	WRITE8 0 4 FIRSTOF2
+	WRITE8 1 5 FIRSTOF2
+	WRITE8 2 6 FIRSTOF2
+	WRITE8 0 7 FIRSTOF2
+	WRITE8 0 8 FIRSTOF2
+	WRITE8 1 9 FIRSTOF2
+	WRITE8 2 10 FIRSTOF2
+	WRITE8 0 11 FIRSTOF2
+	WRITE8 4 12 FIRSTOF2
+	WRITE8 0 13 FIRSTOF2
+	WRITE8 0 14 FIRSTOF2
+	WRITE8 0 15 FIRSTOF2
+    INPUT_DEVICE CLR_ALL -1
+    ARRAY CREATE8 0 LOCKS
+    MOVE32_32 0 s1out1
+	MOVE32_32 0 s1out2
+	MOVE32_32 0 s1out3
+    MOVE32_32 0 s2out1
+	MOVE32_32 0 s2out2
+	MOVE32_32 0 s2out3
+    MOVE32_32 0 s3out1
+	MOVE32_32 0 s3out2
+	MOVE32_32 0 s3out3
+    MOVE32_32 0 s4out1
+	MOVE32_32 0 s4out2
+	MOVE32_32 0 s4out3
+    MOVE32_32 0 timeMC1
+	MOVE32_32 0 timeMC2
+	MOVE32_32 0 timeMC3
+	MOVE32_32 0 timeMC4
+	MOVE32_32 0 timeMC5
+	MOVE32_32 0 timeMC6
+	MOVE32_32 0 timeMC7
+	MOVE32_32 0 timeMC8
+	MOVE32_32 0 timeMC9
+    MOVEF_F 0.0 VLV_PORT_1
+    MOVEF_F 0.0 VLV_H_1
+    MOVEF_F 0.0 VLV_S_1
+    MOVEF_F 0.0 VLV_V_1
+    MOVEF_F 0.0 VLV_L_1
+    MOVEF_F 0.0 VGV_HUE
+    MOVEF_F 0.0 VGV_SAT
+    MOVEF_F 0.0 VGV_VAL
+    MOVEF_F 0.0 VGV_LI
+    MOVEF_F 0.0 VGV_BRI
+    MOVEF_F 0.0 VGV_COLOR
+    CALL ARRAYCREATE_FLOAT VLV_VALUES_1
+    MOVEF_F 0.0 VLV_R_1
+    MOVEF_F 0.0 VLV_G_1
+    MOVEF_F 0.0 VLV_B_1
+    MOVEF_F 0.0 VLV_HUE_1
+    MOVEF_F 0.0 VLV_SAT_1
+    MOVEF_F 0.0 VLV_VAL_1
+    MOVEF_F 0.0 VLV_MAX_1
+    MOVEF_F 0.0 VLV_MIN_1
+    MOVEF_F 0.0 VLV_LIGHT_1
+    ARRAY CREATE8 1 LOCKS
+    CALL PROGRAM_MAIN -1
+    PROGRAM_STOP -1
+}
+subcall PROGRAM_MAIN
+{
+    IN_32 SUBPROGRAM
+    DATA32 INDEX
+    ARRAY8 STACKPOINTER 4
+    DATAF F.0
+    DATAF F.1
+    ARRAY32 RETURNSTACK2 128
+    ARRAY32 RETURNSTACK 128
+    DATAS S.0 252
+    DATAS S.1 252
+    MOVE8_8 0 STACKPOINTER
+    MOVEF_F 0.0 VLV_PORT_1
+    MOVEF_F 0.0 VLV_H_1
+    MOVEF_F 0.0 VLV_S_1
+    MOVEF_F 0.0 VLV_V_1
+    MOVEF_F 0.0 VLV_L_1
+    MOVEF_F 0.0 VGV_HUE
+    MOVEF_F 0.0 VGV_SAT
+    MOVEF_F 0.0 VGV_VAL
+    MOVEF_F 0.0 VGV_LI
+    MOVEF_F 0.0 VGV_BRI
+    MOVEF_F 0.0 VGV_COLOR
+    MOVEF_F 0.0 VGV_HUE
+    MOVEF_F 0.0 VGV_SAT
+    MOVEF_F 0.0 VGV_VAL
+    MOVEF_F 0.0 VGV_BRI
+    MOVEF_F 0.0 VGV_COLOR
+    DATA8 layer0
+	DATA8 no0
+	DATA8 mode80
+	
+	MOVEF_8 4.0 no0
+	SUB8 no0 1 no0
+	DIV8 no0 4 layer0
+	MATH MOD8 no0 4 no0
+
+	MOVEF_8 0.0 mode80
+	
+	INPUT_DEVICE READY_RAW layer0 no0 0 mode80 0
+  while1:
+  whilebody1:
+    MOVEF_F 4.0 VLV_PORT_1
+    WRITE32 ENDSUB_M_COLOR_GETHSVL_5:CALLSUB2 STACKPOINTER RETURNSTACK
+    ADD8 STACKPOINTER 1 STACKPOINTER
+    JR SUB_M_COLOR_GETHSVL_5
+CALLSUB2:
+    MOVEF_F VLV_H_1 VGV_HUE
+    MOVEF_F VLV_S_1 VGV_SAT
+    MOVEF_F VLV_V_1 VGV_VAL
+    MOVEF_F VLV_L_1 VGV_LI
+    WRITE32 ENDSUB_F_GETCOLOR1_0:CALLSUB3 STACKPOINTER RETURNSTACK
+    ADD8 STACKPOINTER 1 STACKPOINTER
+    JR SUB_F_GETCOLOR1_0
+CALLSUB3:
+    WRITE32 ENDSUB_F_COLORES1_0:CALLSUB4 STACKPOINTER RETURNSTACK
+    ADD8 STACKPOINTER 1 STACKPOINTER
+    JR SUB_F_COLORES1_0
+CALLSUB4:
+    MOVE32_32 1 STOPLCDUPDATE
+    CALL LCD.CLEAR
+    STRINGS VALUE_FORMATTED VGV_HUE '%g' 99 S.1
+    CALL TEXT.APPEND 'H:' S.1 S.0
+    CALL LCD.TEXT 1.0 70.0 50.0 2.0 S.0
+    STRINGS VALUE_FORMATTED VGV_SAT '%g' 99 S.1
+    CALL TEXT.APPEND 'S:' S.1 S.0
+    CALL LCD.TEXT 1.0 70.0 70.0 2.0 S.0
+    STRINGS VALUE_FORMATTED VGV_VAL '%g' 99 S.1
+    CALL TEXT.APPEND 'V:' S.1 S.0
+    CALL LCD.TEXT 1.0 70.0 90.0 2.0 S.0
+    MOVE32_32 0 STOPLCDUPDATE
+	UI_DRAW UPDATE
+    DATA32 milliseconds17
+	MOVEF_32 50.0 milliseconds17
+	DATA32 timer17
+	TIMER_WAIT milliseconds17 timer17
+	TIMER_READY timer17
+    JR whilebody1
+  endwhile1:
+ENDTHREAD:
+    RETURN
+SUB_F_GETCOLOR1_0:
+    MOVEF_F 0.0 VGV_COLOR
+    MOVEF_F 4.0 VLV_PORT_1
+    WRITE32 ENDSUB_M_COLOR_GETHSVL_5:CALLSUB18 STACKPOINTER RETURNSTACK
+    ADD8 STACKPOINTER 1 STACKPOINTER
+    JR SUB_M_COLOR_GETHSVL_5
+CALLSUB18:
+    MOVEF_F VLV_H_1 VGV_HUE
+    MOVEF_F VLV_S_1 VGV_SAT
+    MOVEF_F VLV_V_1 VGV_VAL
+    MOVEF_F VLV_L_1 VGV_BRI
+    JR_GTF VGV_VAL 3.0 else19_1
+    MOVEF_F 0.0 VGV_COLOR
+    JR endif19
+  else19_1:
+    JR_GTF VGV_SAT 40.0 else20_1
+    JR_GTF VGV_VAL 15.0 else21_1
+    MOVEF_F 1.0 VGV_COLOR
+    JR endif21
+  else21_1:
+    MOVEF_F 6.0 VGV_COLOR
+  else21_2:
+  endif21:
+    JR endif20
+  else20_1:
+    JR_LTF VGV_HUE 0.0 else22_1
+    JR_GTF VGV_HUE 10.0 else22_1
+    MOVEF_F 5.0 VGV_COLOR
+    JR endif22
+  else22_1:
+    JR_LTF VGV_HUE 11.0 else22_2
+    JR_GTF VGV_HUE 60.0 else22_2
+    MOVEF_F 4.0 VGV_COLOR
+    JR endif22
+  else22_2:
+    JR_LTF VGV_HUE 80.0 else22_3
+    JR_GTF VGV_HUE 199.0 else22_3
+    MOVEF_F 3.0 VGV_COLOR
+    JR endif22
+  else22_3:
+    JR_LTF VGV_HUE 200.0 else22_4
+    JR_GTF VGV_HUE 259.0 else22_4
+    MOVEF_F 2.0 VGV_COLOR
+  else22_4:
+  endif22:
+  else20_2:
+  endif20:
+  else19_2:
+  endif19:
+RETSUB_F_GETCOLOR1_0:
+    SUB8 STACKPOINTER 1 STACKPOINTER
+    READ32 RETURNSTACK STACKPOINTER INDEX
+    JR_DYNAMIC INDEX
+ENDSUB_F_GETCOLOR1_0:
+SUB_F_COLORES1_0:
+    JR_NEQF VGV_COLOR 0.0 else23_1
+    CALL SPEAKER.PLAY 100.0 'leercolores/Media/Zero'
+    JR endif23
+  else23_1:
+    JR_NEQF VGV_COLOR 2.0 else23_2
+    CALL SPEAKER.PLAY 100.0 'leercolores/Media/Blue'
+    JR endif23
+  else23_2:
+    JR_NEQF VGV_COLOR 3.0 else23_3
+    CALL SPEAKER.PLAY 100.0 'leercolores/Media/Green'
+    JR endif23
+  else23_3:
+    JR_NEQF VGV_COLOR 4.0 else23_4
+    CALL SPEAKER.PLAY 100.0 'leercolores/Media/Yellow'
+    JR endif23
+  else23_4:
+    JR_NEQF VGV_COLOR 5.0 else23_5
+    CALL SPEAKER.PLAY 100.0 'leercolores/Media/Red'
+    JR endif23
+  else23_5:
+    JR_NEQF VGV_COLOR 6.0 else23_6
+    CALL SPEAKER.PLAY 100.0 'leercolores/Media/White'
+    JR endif23
+  else23_6:
+    MOVEF_F 1.0 VGV_COLOR
+    CALL SPEAKER.PLAY 100.0 'leercolores/Media/Black'
+  else23_7:
+  endif23:
+    SOUND_READY
+RETSUB_F_COLORES1_0:
+    SUB8 STACKPOINTER 1 STACKPOINTER
+    READ32 RETURNSTACK STACKPOINTER INDEX
+    JR_DYNAMIC INDEX
+ENDSUB_F_COLORES1_0:
+SUB_M_COLOR_GETHSVL_5:
+    DATA8 layer32
+	DATA8 no32
+	DATA8 mode832
+	
+	MOVEF_8 VLV_PORT_1 no32
+	SUB8 no32 1 no32
+	DIV8 no32 4 layer32
+	MATH MOD8 no32 4 no32
+
+	MOVEF_8 4.0 mode832
+	
+	INPUT_DEVICE READY_RAW layer32 no32 0 mode832 0
+    CALL SENSOR.READRAW VLV_PORT_1 3.0 VLV_VALUES_1
+    CALL ARRAYGET_FLOAT 0.0 VLV_R_1 VLV_VALUES_1
+    CALL ARRAYGET_FLOAT 1.0 VLV_G_1 VLV_VALUES_1
+    CALL ARRAYGET_FLOAT 2.0 VLV_B_1 VLV_VALUES_1
+    JR_LTEQF VLV_R_1 255.0 else37_1
+    MOVEF_F 255.0 VLV_R_1
+    JR endif37
+  else37_1:
+    JR_LTEQF VLV_G_1 255.0 else37_2
+    MOVEF_F 255.0 VLV_G_1
+    JR endif37
+  else37_2:
+    JR_LTEQF VLV_B_1 255.0 else37_3
+    MOVEF_F 255.0 VLV_B_1
+  else37_3:
+  endif37:
+    MOVEF_F 0.0 VLV_HUE_1
+    MOVEF_F 0.0 VLV_SAT_1
+    MOVEF_F 0.0 VLV_VAL_1
+    DATA8 flag38
+	CP_GTF VLV_R_1 VLV_G_1 flag38
+	SELECTF flag38 VLV_R_1 VLV_G_1 VLV_MAX_1
+    DATA8 flag39
+	CP_GTF VLV_MAX_1 VLV_B_1 flag39
+	SELECTF flag39 VLV_MAX_1 VLV_B_1 VLV_MAX_1
+    DATA8 flag40
+	CP_LTF VLV_R_1 VLV_G_1 flag40
+	SELECTF flag40 VLV_R_1 VLV_G_1 VLV_MIN_1
+    DATA8 flag41
+	CP_LTF VLV_MIN_1 VLV_B_1 flag41
+	SELECTF flag41 VLV_MIN_1 VLV_B_1 VLV_MIN_1
+    ADDF VLV_MAX_1 VLV_MIN_1 F.0
+    DATAF tmpf43
+    DATA8 flag43
+    DIVF F.0 5.12 tmpf43
+    CP_EQF 0.0 5.12 flag43
+    SELECTF flag43 0.0 tmpf43 VLV_LIGHT_1
+
+    DATAF tmpf44
+    DATA8 flag44
+    DIVF VLV_MAX_1 2.56 tmpf44
+    CP_EQF 0.0 2.56 flag44
+    SELECTF flag44 0.0 tmpf44 VLV_VAL_1
+
+    JR_NEQF VLV_VAL_1 0.0 else45_1
+    MOVEF_F -1.0 VLV_HUE_1
+    MOVEF_F -1.0 VLV_SAT_1
+  else45_1:
+  endif45:
+    DATAF tmpf46
+    DATA8 flag46
+    DIVF VLV_R_1 VLV_MAX_1 tmpf46
+    CP_EQF 0.0 VLV_MAX_1 flag46
+    SELECTF flag46 0.0 tmpf46 VLV_R_1
+
+    DATAF tmpf47
+    DATA8 flag47
+    DIVF VLV_G_1 VLV_MAX_1 tmpf47
+    CP_EQF 0.0 VLV_MAX_1 flag47
+    SELECTF flag47 0.0 tmpf47 VLV_G_1
+
+    DATAF tmpf48
+    DATA8 flag48
+    DIVF VLV_B_1 VLV_MAX_1 tmpf48
+    CP_EQF 0.0 VLV_MAX_1 flag48
+    SELECTF flag48 0.0 tmpf48 VLV_B_1
+
+    DATA8 flag49
+	CP_GTF VLV_R_1 VLV_G_1 flag49
+	SELECTF flag49 VLV_R_1 VLV_G_1 VLV_MAX_1
+    DATA8 flag50
+	CP_GTF VLV_MAX_1 VLV_B_1 flag50
+	SELECTF flag50 VLV_MAX_1 VLV_B_1 VLV_MAX_1
+    DATA8 flag51
+	CP_LTF VLV_R_1 VLV_G_1 flag51
+	SELECTF flag51 VLV_R_1 VLV_G_1 VLV_MIN_1
+    DATA8 flag52
+	CP_LTF VLV_MIN_1 VLV_B_1 flag52
+	SELECTF flag52 VLV_MIN_1 VLV_B_1 VLV_MIN_1
+    SUBF VLV_MAX_1 VLV_MIN_1 F.0
+    MULF F.0 100.0 VLV_SAT_1
+    JR_NEQF VLV_SAT_1 0.0 else55_1
+    MOVEF_F -1.0 VLV_HUE_1
+  else55_1:
+  endif55:
+    SUBF VLV_R_1 VLV_MIN_1 F.0
+    SUBF VLV_MAX_1 VLV_MIN_1 F.1
+    DATAF tmpf58
+    DATA8 flag58
+    DIVF F.0 F.1 tmpf58
+    CP_EQF 0.0 F.1 flag58
+    SELECTF flag58 0.0 tmpf58 VLV_R_1
+
+    SUBF VLV_G_1 VLV_MIN_1 F.0
+    SUBF VLV_MAX_1 VLV_MIN_1 F.1
+    DATAF tmpf61
+    DATA8 flag61
+    DIVF F.0 F.1 tmpf61
+    CP_EQF 0.0 F.1 flag61
+    SELECTF flag61 0.0 tmpf61 VLV_G_1
+
+    SUBF VLV_B_1 VLV_MIN_1 F.0
+    SUBF VLV_MAX_1 VLV_MIN_1 F.1
+    DATAF tmpf64
+    DATA8 flag64
+    DIVF F.0 F.1 tmpf64
+    CP_EQF 0.0 F.1 flag64
+    SELECTF flag64 0.0 tmpf64 VLV_B_1
+
+    DATA8 flag65
+	CP_GTF VLV_R_1 VLV_G_1 flag65
+	SELECTF flag65 VLV_R_1 VLV_G_1 VLV_MAX_1
+    DATA8 flag66
+	CP_GTF VLV_MAX_1 VLV_B_1 flag66
+	SELECTF flag66 VLV_MAX_1 VLV_B_1 VLV_MAX_1
+    DATA8 flag67
+	CP_LTF VLV_R_1 VLV_G_1 flag67
+	SELECTF flag67 VLV_R_1 VLV_G_1 VLV_MIN_1
+    DATA8 flag68
+	CP_LTF VLV_MIN_1 VLV_B_1 flag68
+	SELECTF flag68 VLV_MIN_1 VLV_B_1 VLV_MIN_1
+    JR_NEQF VLV_MAX_1 VLV_R_1 else69_1
+    SUBF VLV_G_1 VLV_B_1 F.1
+    MULF 60.0 F.1 F.0
+    ADDF 0.0 F.0 VLV_HUE_1
+    JR_GTEQF VLV_HUE_1 0.0 else73_1
+    ADDF VLV_HUE_1 360.0 VLV_HUE_1
+  else73_1:
+  endif73:
+    JR endif69
+  else69_1:
+    JR_NEQF VLV_MAX_1 VLV_G_1 else69_2
+    SUBF VLV_B_1 VLV_R_1 F.1
+    MULF 60.0 F.1 F.0
+    ADDF 120.0 F.0 VLV_HUE_1
+    JR endif69
+  else69_2:
+    SUBF VLV_R_1 VLV_G_1 F.1
+    MULF 60.0 F.1 F.0
+    ADDF 240.0 F.0 VLV_HUE_1
+  else69_3:
+  endif69:
+    MATH ROUND VLV_HUE_1 VLV_H_1
+    MATH ROUND VLV_SAT_1 VLV_S_1
+    MATH ROUND VLV_VAL_1 VLV_V_1
+    MATH ROUND VLV_LIGHT_1 VLV_L_1
+RETSUB_M_COLOR_GETHSVL_5:
+    SUB8 STACKPOINTER 1 STACKPOINTER
+    READ32 RETURNSTACK STACKPOINTER INDEX
+    JR_DYNAMIC INDEX
+ENDSUB_M_COLOR_GETHSVL_5:
+}
+subcall LCD.CLEAR   // V
+{
+	UI_DRAW(TOPLINE,0)
+	UI_DRAW(CLEAN)
+	
+	JR_NEQ32 0 STOPLCDUPDATE skipupdate
+	UI_DRAW UPDATE
+skipupdate:
+}
+subcall TEXT.APPEND     // SSS
+{
+	IN_S a 252
+	IN_S b 252
+    OUT_S result 252
+	
+	DATA16 len0
+	DATA16 len1
+	DATA16 sum
+
+	STRINGS GET_SIZE a len0
+	STRINGS GET_SIZE b len1
+	ADD16 len0,len1,sum
+	JR_GT16 sum,251,stringsizeexceeded
+
+	STRINGS ADD a b result
+	RETURN
+	
+stringsizeexceeded:	
+    STRINGS DUPLICATE a result
+}
+subcall LCD.TEXT     // FFFFSV
+{
+	IN_F col
+	IN_F x
+	IN_F y
+	IN_F font
+	IN_S text 252
+	
+	DATA8 col_8
+	DATA16 x_16
+	DATA16 y_16
+	DATA8 font_8	
+	MOVEF_8 col col_8
+	MOVEF_16 x x_16
+	MOVEF_16 y y_16
+	MOVEF_8 font font_8
+	
+	UI_DRAW SELECT_FONT font_8
+	UI_DRAW TEXT col_8 x_16 y_16 text
+
+	JR_NEQ32 0 STOPLCDUPDATE skipupdate
+	UI_DRAW UPDATE
+skipupdate:
+}
+subcall SPEAKER.PLAY    // FSV 
+{
+	IN_F volume
+	IN_S filename 252	
+
+	// prepend a path to really reach the target file from the current working directory
+	DATA8 vol 
+	DATAS fullname 300
+	MOVEF_8 volume vol
+
+	STRINGS ADD '../../../..' filename fullname  // when using absolute path, go to file system top from the VM directory and then back down
+	JR_EQ8 filename 47 absolutepath               // filename begins with a '/' - using absolute path
+	STRINGS ADD '../prjs/' filename fullname      // by default use path relative to prjs folder (must go from the current VM directory to there)
+absolutepath:
+	
+	SOUND PLAY vol fullname
+}
+subcall SENSOR.READRAW            // FFA
+{
+	IN_F port
+	IN_F values
+	IN_16 resultarray
+	
+	DATA8 layer
+	DATA8 no
+	DATA32 values32
+		
+	MOVEF_8 port no
+	SUB8 no 1 no
+	DIV8 no 4 layer
+	MATH MOD8 no 4 no
+
+	MOVEF_32 values values32
+
+	JR_LTEQ32 values32 0 arrayempty
+	ARRAY RESIZE resultarray values32
+
+	DATA32 rawvalue0
+	DATA32 rawvalue1
+	DATA32 rawvalue2
+	DATA32 rawvalue3
+	DATA32 rawvalue4
+	DATA32 rawvalue5
+	DATA32 rawvalue6
+	DATA32 rawvalue7
+	INPUT_READEXT layer no 0 -1 18 8 rawvalue0 rawvalue1 rawvalue2 rawvalue3 rawvalue4 rawvalue5 rawvalue6 rawvalue7
+	
+	DATA32 i
+	DATA32 rawtmp
+	MOVE32_32 0 i
+loop:
+	DATA8 tmp8
+	DATAF tmpf
+
+	MOVEF_F 0.0 tmpf
+	JR_GTEQ32 i 8 nomoredata
+
+	MOVE32_8 i tmp8
+	READ32 rawvalue0 tmp8 rawtmp
+	JR_LT32 rawtmp -1000000000 nomoredata
+	MOVE32_F rawtmp tmpf
+
+nomoredata:	
+	ARRAY_WRITE resultarray i tmpf
+
+	ADD32 i 1 i
+	JR_LT32 i values32 loop
+	RETURN
+
+arrayempty:
+	ARRAY RESIZE resultarray 0
+}
+subcall ARRAYGET_FLOAT     // FFF
+{
+	IN_F index
+	OUT_F value
+	IN_16 handle
+	
+	DATA32 index32
+	DATA32 len
+	MOVEF_32 index index32
+	
+	ARRAY SIZE handle len
+	JR_LT32 index32 0 outofbounds
+	JR_GTEQ32 index32 len outofbounds
+	
+	ARRAY_READ handle index32 value
+	RETURN
+outofbounds:
+	MOVE8_F 0 value	
+}
+subcall ARRAYCREATE_FLOAT   // F
+{
+	OUT_16 handle
+	
+	ARRAY CREATEF 8 handle			// create with 8 elements
+	ARRAY FILL handle 0.0
+}

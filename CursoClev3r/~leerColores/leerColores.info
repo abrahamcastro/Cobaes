@@ -1,0 +1,12 @@
+FOLDER_KEY PRJS
+FOLDER_NAME leercolores
+IMAGE_LIST 0
+SOUND_LIST 7
+SOUND ; Zero.rsf ; leercolores/Media/ ; leercolores/Media/Zero.rsf
+SOUND ; Blue.rsf ; leercolores/Media/ ; leercolores/Media/Blue.rsf
+SOUND ; Green.rsf ; leercolores/Media/ ; leercolores/Media/Green.rsf
+SOUND ; Yellow.rsf ; leercolores/Media/ ; leercolores/Media/Yellow.rsf
+SOUND ; Red.rsf ; leercolores/Media/ ; leercolores/Media/Red.rsf
+SOUND ; White.rsf ; leercolores/Media/ ; leercolores/Media/White.rsf
+SOUND ; Black.rsf ; leercolores/Media/ ; leercolores/Media/Black.rsf
+FILE_LIST 0
