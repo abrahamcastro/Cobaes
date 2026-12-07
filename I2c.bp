@@ -1,0 +1,28 @@
+folder "prjs" "c2"
+
+Sensor.WriteI2CRegister(1,8,1,0)
+Function enviar(in number servo, in number grados)
+  MSGEV3 = 2
+  MSGSLV = 1
+  I2CPORT = 1
+  I2CSLVADDR =8
+  sendarray = Vector.Init(MSGEV3, 0)
+  recvarray = Vector.Init(MSGSLV, 0)
+  sendarray[0] = servo
+  sendarray[1] = grados
+  
+  recvarray = Sensor.CommunicateI2C( I2CPORT, I2CSLVADDR , MSGEV3 , MSGSLV ,  sendarray )
+  LCD.Clear()
+  LCD.StopUpdate()
+  LCD.Text(1, 0, 0,  2,  recvarray[0])
+  LCD.Update()
+  Program.Delay(1000)
+EndFunction
+
+
+'LCD.Clear()
+
+'Motor.Move("A",-20,100,"True")
+'Motor.Start("A",-15)
+'Program.Delay(300)
+'Motor.Stop("A","True")
