@@ -1,1 +1,149 @@
 
+FeatureScript 3132;
+import(path : "onshape/std/common.fs", version : "3132.0");
+
+
+// Viga en T LEGO Technic 3 x 3 (pieza 60484) parametrica
+// - Viga gruesa: ancho 7.2 mm, alto 7.2 mm, paso 8 mm
+// - Agujeros redondos de 4.85 mm con avellanado de 6.2 x 0.8 mm en ambas caras
+// Origen = agujero central de la barra superior (donde se cruza con el tallo).
+// La barra va a lo largo de X y el tallo hacia -Y. Base en Z = 0.
+
+annotation { "Feature Type Name" : "Viga T LEGO Technic" }
+export const vigaTLego = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+        // ---- Ubicacion (opcional) ----
+        annotation { "Name" : "Ubicacion (centro de agujero)", "Filter" : BodyType.MATE_CONNECTOR, "MaxNumberOfPicks" : 1 }
+        definition.ubicacion is Query;
+
+        annotation { "Name" : "Desplazamiento (mm)" }
+        isReal(definition.desplazamiento, { (unitless) : [-300, 0, 300] } as RealBoundSpec);
+
+        annotation { "Name" : "Angulo (grados)" }
+        isReal(definition.angulo, { (unitless) : [-360, 0, 360] } as RealBoundSpec);
+
+        annotation { "Name" : "Invertir direccion", "Default" : false }
+        definition.invertir is boolean;
+
+        // ---- Forma ----
+        annotation { "Name" : "Agujeros a cada lado de la barra" }
+        isInteger(definition.lados, { (unitless) : [1, 1, 20] } as IntegerBoundSpec);
+
+        annotation { "Name" : "Agujeros del tallo" }
+        isInteger(definition.tallo, { (unitless) : [1, 2, 40] } as IntegerBoundSpec);
+
+        annotation { "Name" : "Avellanado en agujeros", "Default" : true }
+        definition.avellanado is boolean;
+
+        annotation { "Name" : "Holgura agujeros (mm)" }
+        isReal(definition.holgura, { (unitless) : [0, 0, 0.5] } as RealBoundSpec);
+    }
+    {
+        const mm = millimeter;
+
+        // ---- Parametros ----
+        const pitch = 8 * mm;
+        const w     = 7.2 * mm;                        // ancho
+        const h     = 7.2 * mm;                        // alto (viga gruesa)
+        const holeR = (4.85 + definition.holgura) / 2 * mm;
+        const cbR   = 3.1 * mm;                        // avellanado 6.2 mm
+        const cbD   = 0.8 * mm;
+        const e     = 1 * mm;
+
+        const a  = definition.lados;                   // agujeros a cada lado
+        const s  = definition.tallo;                   // agujeros del tallo
+        const xa = a * pitch;                          // extremo de la barra
+        const ys = s * pitch;                          // extremo del tallo
+
+        // ---- Cuerpo: barra superior ----
+        fCuboid(context, id + "cuerpo" + "barra", {
+                "corner1" : vector(-xa, -w / 2, 0 * mm),
+                "corner2" : vector(xa, w / 2, h)
+        });
+        fCylinder(context, id + "cuerpo" + "barraIzq", {
+                "bottomCenter" : vector(-xa, 0 * mm, 0 * mm),
+                "topCenter" : vector(-xa, 0 * mm, h),
+                "radius" : w / 2
+        });
+        fCylinder(context, id + "cuerpo" + "barraDer", {
+                "bottomCenter" : vector(xa, 0 * mm, 0 * mm),
+                "topCenter" : vector(xa, 0 * mm, h),
+                "radius" : w / 2
+        });
+
+        // ---- Cuerpo: tallo ----
+        fCuboid(context, id + "cuerpo" + "tallo", {
+                "corner1" : vector(-w / 2, -ys, 0 * mm),
+                "corner2" : vector(w / 2, 0 * mm, h)
+        });
+        fCylinder(context, id + "cuerpo" + "talloFin", {
+                "bottomCenter" : vector(0 * mm, -ys, 0 * mm),
+                "topCenter" : vector(0 * mm, -ys, h),
+                "radius" : w / 2
+        });
+
+        opBoolean(context, id + "union", {
+                "tools" : qCreatedBy(id + "cuerpo", EntityType.BODY),
+                "operationType" : BooleanOperationType.UNION
+        });
+
+        // ---- Posiciones de los agujeros ----
+        var centros = [];
+        for (var i = -a; i <= a; i += 1)
+            centros = append(centros, vector(i * pitch, 0 * mm));
+        for (var j = 1; j <= s; j += 1)
+            centros = append(centros, vector(0 * mm, -j * pitch));
+
+        // ---- Herramientas de corte ----
+        for (var k = 0; k < size(centros); k += 1)
+        {
+            const x = centros[k][0];
+            const y = centros[k][1];
+
+            fCylinder(context, id + "herr" + ("agujero" ~ k), {
+                    "bottomCenter" : vector(x, y, -e),
+                    "topCenter" : vector(x, y, h + e),
+                    "radius" : holeR
+            });
+
+            if (definition.avellanado)
+            {
+                fCylinder(context, id + "herr" + ("cbInf" ~ k), {
+                        "bottomCenter" : vector(x, y, -e),
+                        "topCenter" : vector(x, y, cbD),
+                        "radius" : cbR
+                });
+                fCylinder(context, id + "herr" + ("cbSup" ~ k), {
+                        "bottomCenter" : vector(x, y, h - cbD),
+                        "topCenter" : vector(x, y, h + e),
+                        "radius" : cbR
+                });
+            }
+        }
+
+        opBoolean(context, id + "corte", {
+                "targets" : qCreatedBy(id + "cuerpo", EntityType.BODY),
+                "tools" : qCreatedBy(id + "herr", EntityType.BODY),
+                "operationType" : BooleanOperationType.SUBTRACTION
+        });
+
+        // ---- Colocar la pieza en la ubicacion elegida ----
+        // Sin ubicacion: la pieza sale en el origen.
+        // Con ubicacion: el agujero central va al punto elegido y la pieza
+        // se apoya en la cara (crece hacia afuera de ella).
+        const ejeZ = line(vector(0, 0, 0) * mm, vector(0, 0, 1));
+        var tr = transform(vector(0, 0, definition.desplazamiento) * mm)
+                * rotationAround(ejeZ, definition.angulo * degree);
+        if (definition.invertir)
+            tr = tr * rotationAround(line(vector(0, 0, 0) * mm, vector(1, 0, 0)), 180 * degree);
+        if (!isQueryEmpty(context, definition.ubicacion))
+        {
+            const cs = evMateConnector(context, { "mateConnector" : definition.ubicacion });
+            tr = toWorld(cs) * tr;
+        }
+        opTransform(context, id + "mover", {
+                "bodies" : qCreatedBy(id, EntityType.BODY),
+                "transform" : tr
+        });
+    });
